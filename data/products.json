@@ -1,0 +1,236 @@
+{
+  "categorias": [
+    {
+      "id": "embalagens",
+      "nome": "Embalagens",
+      "descricao": "Embalagens gerais para seus produtos",
+      "icone": "📦"
+    },
+    {
+      "id": "sacolas",
+      "nome": "Sacolas",
+      "descricao": "Sacolas de diversos tamanhos e modelos",
+      "icone": "🛍️"
+    },
+    {
+      "id": "hamburguer",
+      "nome": "Hambúrguer",
+      "descricao": "Pacotes e embalagens para hambúrguer",
+      "icone": "🍔"
+    },
+    {
+      "id": "refrigerante",
+      "nome": "Refrigerante",
+      "descricao": "Sacolas e embalagens para refrigerante",
+      "icone": "🥤"
+    },
+    {
+      "id": "frios",
+      "nome": "Frios",
+      "descricao": "Mussarela, bacon, presunto, salsicha, calabresa e outros",
+      "icone": "🥩"
+    }
+  ],
+  "produtos": [
+    {
+      "id": 1,
+      "categoria": "embalagens",
+      "nome": "Embalagem Plástica 30x40 cm",
+      "descricao": "Saco plástico resistente para embalagem geral",
+      "preco": 0.85,
+      "unidade": "unidade",
+      "imagem": "📦",
+      "destaque": true
+    },
+    {
+      "id": 2,
+      "categoria": "embalagens",
+      "nome": "Embalagem Plástica 40x50 cm",
+      "descricao": "Saco plástico resistente para embalagem geral",
+      "preco": 1.20,
+      "unidade": "unidade",
+      "imagem": "📦",
+      "destaque": false
+    },
+    {
+      "id": 3,
+      "categoria": "embalagens",
+      "nome": "Pote Plástico 500ml com Tampa",
+      "descricao": "Ideal para frios, molhos e conservas",
+      "preco": 2.50,
+      "unidade": "unidade",
+      "imagem": "🥫",
+      "destaque": true
+    },
+    {
+      "id": 4,
+      "categoria": "embalagens",
+      "nome": "Pote Plástico 1kg com Tampa",
+      "descricao": "Ideal para frios em maior quantidade",
+      "preco": 3.80,
+      "unidade": "unidade",
+      "imagem": "🥫",
+      "destaque": false
+    },
+    {
+      "id": 5,
+      "categoria": "sacolas",
+      "nome": "Sacola Kraft Pequena",
+      "descricao": "Sacola de papel kraft para delivery",
+      "preco": 0.60,
+      "unidade": "unidade",
+      "imagem": "🛍️",
+      "destaque": true
+    },
+    {
+      "id": 6,
+      "categoria": "sacolas",
+      "nome": "Sacola Kraft Média",
+      "descricao": "Sacola de papel kraft para delivery",
+      "preco": 0.90,
+      "unidade": "unidade",
+      "imagem": "🛍️",
+      "destaque": false
+    },
+    {
+      "id": 7,
+      "categoria": "sacolas",
+      "nome": "Sacola Kraft Grande",
+      "descricao": "Sacola de papel kraft para delivery",
+      "preco": 1.40,
+      "unidade": "unidade",
+      "imagem": "🛍️",
+      "destaque": false
+    },
+    {
+      "id": 8,
+      "categoria": "hamburguer",
+      "nome": "Pacote para Hambúrguer",
+      "descricao": "Embalagem especial para hambúrguer, mantém quente por mais tempo",
+      "preco": 0.45,
+      "unidade": "unidade",
+      "imagem": "🍔",
+      "destaque": true
+    },
+    {
+      "id": 9,
+      "categoria": "hamburguer",
+      "nome": "Caixa para Hambúrguer",
+      "descricao": "Caixa de papelão para hambúrguer",
+      "preco": 0.70,
+      "unidade": "unidade",
+      "imagem": "🍔",
+      "destaque": false
+    },
+    {
+      "id": 10,
+      "categoria": "refrigerante",
+      "nome": "Sacola para Refrigerante 2L",
+      "descricao": "Sacola térmica para transporte de refrigerante",
+      "preco": 1.80,
+      "unidade": "unidade",
+      "imagem": "🥤",
+      "destaque": true
+    },
+    {
+      "id": 11,
+      "categoria": "refrigerante",
+      "nome": "Sacola para Refrigerante 600ml",
+      "descricao": "Sacola térmica para refrigerante individual",
+      "preco": 1.20,
+      "unidade": "unidade",
+      "imagem": "🥤",
+      "destaque": false
+    },
+    {
+      "id": 12,
+      "categoria": "frios",
+      "nome": "Mussarela fatiada 500g",
+      "descricao": "Queijo mussarela fatiado, embalagem a vácuo",
+      "preco": 18.90,
+      "unidade": "pacote",
+      "imagem": "🧀",
+      "destaque": true
+    },
+    {
+      "id": 13,
+      "categoria": "frios",
+      "nome": "Bacon em fatias 500g",
+      "descricao": "Bacon defumado em fatias",
+      "preco": 22.50,
+      "unidade": "pacote",
+      "imagem": "🥓",
+      "destaque": true
+    },
+    {
+      "id": 14,
+      "categoria": "frios",
+      "nome": "Presunto fatiado 500g",
+      "descricao": "Presunto fatiado, embalagem a vácuo",
+      "preco": 16.80,
+      "unidade": "pacote",
+      "imagem": "🍖",
+      "destaque": false
+    },
+    {
+      "id": 15,
+      "categoria": "frios",
+      "nome": "Salsicha 400g",
+      "descricao": "Salsicha tipo vienense",
+      "preco": 7.90,
+      "unidade": "pacote",
+      "imagem": "🌭",
+      "destaque": false
+    },
+    {
+      "id": 16,
+      "categoria": "frios",
+      "nome": "Calabresa 500g",
+      "descricao": "Calabresa em fatias para churrasco",
+      "preco": 14.50,
+      "unidade": "pacote",
+      "imagem": "🥩",
+      "destaque": false
+    },
+    {
+      "id": 17,
+      "categoria": "frios",
+      "nome": "Hambúrguer caseiro 500g",
+      "descricao": "Hambúrguer pronto para grelhar",
+      "preco": 19.90,
+      "unidade": "pacote",
+      "imagem": "🍔",
+      "destaque": true
+    },
+    {
+      "id": 18,
+      "categoria": "frios",
+      "nome": "Peito de Peru fatiado 500g",
+      "descricao": "Peito de peru fatiado",
+      "preco": 15.50,
+      "unidade": "pacote",
+      "imagem": "🍗",
+      "destaque": false
+    },
+    {
+      "id": 19,
+      "categoria": "frios",
+      "nome": "Salame Gênova 300g",
+      "descricao": "Salame italiano em fatias",
+      "preco": 12.90,
+      "unidade": "pacote",
+      "imagem": "🥩",
+      "destaque": false
+    },
+    {
+      "id": 20,
+      "categoria": "embalagens",
+      "nome": "Papel Manteiga 30cm x 5m",
+      "descricao": "Papel manteiga para lanches e hambúrguer",
+      "preco": 6.50,
+      "unidade": "rolo",
+      "imagem": "📄",
+      "destaque": false
+    }
+  ]
+}

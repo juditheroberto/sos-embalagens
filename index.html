@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOS EMBALAGENS - Distribuidora de Embalagens e Frios</title>
+<style>
+:root{
+  --primary:#FF4500;--primary-dark:#E03C00;--primary-light:#FF7A45;
+  --secondary:#1DB954;--secondary-dark:#12A54A;
+  --accent:#FFD700;--accent-dark:#DAA520;
+  --bg:#FFF7F0;--surface:#FFFFFF;--text:#2D3436;--text-light:#636E72;
+  --success:#00B894;--danger:#FF7675;
+  --shadow:0 4px 15px rgba(0,0,0,0.1);--shadow-lg:0 8px 25px rgba(0,0,0,0.15);
+  --radius:16px;--transition:all 0.3s ease
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+  background:linear-gradient(135deg,#FFF7F0 0%,#FFE5D0 100%);
+  color:var(--text);min-height:100vh;position:relative;overflow-x:hidden
+}
+.bg-shape{position:fixed;border-radius:50%;z-index:-1;opacity:0.6;animation:float 6s ease-in-out infinite}
+.shape-1{top:-10%;left:-10%;width:400px;height:400px;background:var(--primary)}
+.shape-2{bottom:-10%;right:-10%;width:300px;height:300px;background:var(--secondary);animation-delay:2s}
+.shape-3{top:30%;right:15%;width:200px;height:200px;background:var(--accent);animation-delay:4s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+header{
+  background:var(--surface);padding:1rem 2rem;box-shadow:var(--shadow);position:sticky;top:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem
+}
+.logo-container{display:flex;align-items:center;gap:12px}
+.logo-img{
+  width:48px;height:48px;background:linear-gradient(135deg,var(--primary),var(--accent));
+  border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:var(--shadow)
+}
+.logo-text h1{font-size:1.5rem;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:1px}
+.logo-text p{font-size:0.8rem;color:var(--text-light);margin-top:2px}
+.cart-btn{
+  position:relative;background:var(--primary);color:#fff;border:none;padding:12px 20px;
+  border-radius:50px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px;
+  transition:var(--transition);box-shadow:var(--shadow)
+}
+.cart-btn:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.cart-badge{
+  position:absolute;top:-8px;right:-8px;background:var(--danger);color:#fff;font-size:0.7rem;
+  font-weight:800;padding:2px 8px;border-radius:12px;min-width:20px;text-align:center
+}
+.hero{
+  background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 100%);color:#fff;
+  padding:4rem 2rem 3rem;text-align:center;border-radius:0 0 50% 50%/20%;position:relative;overflow:hidden
+}
+.hero h2{font-size:2.5rem;margin-bottom:.5rem;text-transform:uppercase;letter-spacing:2px}
+.hero p{font-size:1.1rem;opacity:.95;max-width:600px;margin:0 auto 1.5rem}
+.hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-whatsapp,.btn-order{
+  padding:14px 28px;border-radius:50px;font-weight:700;font-size:1rem;cursor:pointer;
+  transition:var(--transition);border:none;display:inline-flex;align-items:center;gap:8px
+}
+.btn-whatsapp{background:var(--secondary);color:#fff}
+.btn-whatsapp:hover{background:var(--secondary-dark);transform:translateY(-2px)}
+.btn-order{background:var(--accent);color:#000}
+.btn-order:hover{background:var(--accent-dark);transform:translateY(-2px)}
+.info-bar{
+  display:flex;justify-content:center;gap:1rem;padding:1.5rem 2rem;background:var(--surface);
+  box-shadow:var(--shadow);flex-wrap:wrap;margin-bottom:2rem
+}
+.info-item{
+  display:flex;align-items:center;gap:8px;padding:10px 16px;
+  background:linear-gradient(135deg,#f0f0f0,#e8e8e8);border-radius:12px;font-size:.9rem;
+  color:var(--text);transition:var(--transition)
+}
+.info-item:hover{background:linear-gradient(135deg,var(--primary-light),var(--primary));color:#fff}
+.info-item span.icon{font-size:1.2rem}
+.info-item a{color:inherit;text-decoration:none;font-weight:600}
+.categories{
+  padding:2rem;display:flex;gap:1rem;overflow-x:auto;scrollbar-width:none;margin-bottom:2rem
+}
+.categories::-webkit-scrollbar{display:none}
+.cat-btn{
+  flex:0 0 auto;padding:12px 24px;border:2px solid var(--primary);background:#fff;color:var(--primary);
+  border-radius:30px;font-weight:700;cursor:pointer;transition:var(--transition);white-space:nowrap
+}
+.cat-btn:hover,.cat-btn.active{background:var(--primary);color:#fff}
+</style>
+</head>
+<body>
+<div class="bg-shape shape-1"></div>
+<div class="bg-shape shape-2"></div>
+<div class="bg-shape shape-3"></div>
+<header>
+  <div class="logo-container">
+    <div class="logo-img">📦</div>
+    <div class="logo-text">
+      <h1>SOS EMBALAGENS</h1>
+      <p>Distribuidora de Embalagens &amp; Frios</p>
+    </div>
+  </div>
+  <button class="cart-btn" id="cart-btn">🛒 Carrinho <span class="cart-badge" id="cart-badge">0</span></button>
+</header>
+<section class="hero">
+  <h2>SOS EMBALAGENS</h2>
+  <p>Distribuidora de embalagens, sacolas, frios e muito mais. Qualidade e entrega rápida para o seu negócio.</p>
+  <div class="hero-actions">
+    <a href="https://wa.me/5511999999999" class="btn-whatsapp" target="_blank">💬 Falar no WhatsApp</a>
+    <button class="btn-order" onclick="document.getElementById('cart-btn').click()">🛒 Ver Carrinho</button>
+  </div>
+</section>
+<section class="info-bar">
+  <div class="info-item"><span class="icon">📍</span><span>São Paulo, SP</span></div>
+  <div class="info-item"><span class="icon">📞</span><a href="tel:5511999999999">(11) 9999-9999</a></div>
+  <div class="info-item"><span class="icon">💬</span><a href="https://wa.me/5511999999999" target="_blank">WhatsApp</a></div>
+  <div class="info-item"><span class="icon">💳</span><span>Pix Aceito</span></div>
+</section>
+<section class="categories">
+  <button class="cat-btn active" data-category="todos">🏷️ Todos</button>
+  <div id="categories-list"></div>
+</section>
+<section class="products-section">
+  <div class="section-title">📦 Produtos em Destaque</div>
+  <div class="product-grid" id="product-grid"></div>
+</section>
+<div class="cart-modal" id="cart-modal">
+  <div class="cart-header"><h3>🛒 Meu Carrinho</h3><button class="close-cart" id="close-cart">×</button></div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total:</span><span id="cart-total">R$ 0,00</span></div>
+    <div class="cart-actions">
+      <button class="btn-checkout" id="btn-checkout" onclick="document.getElementById('checkout-modal').classList.add('open')">💰 Finalizar Pedido</button>
+      <button class="btn-clear" id="btn-clear">🗑️ Limpar Carrinho</button>
+    </div>
+<div class="checkout-modal" id="checkout-modal">
+  <div class="checkout-panel">
+    <div class="checkout-header"><h3>📋 Finalizar Pedido</h3><button class="checkout-close" id="checkout-close">×</button></div>
+    <div class="checkout-body">
+      <form id="checkout-form">
+        <div class="form-group"><label>Nome completo</label><input type="text" id="cliente-nome" placeholder="Seu nome" required></div>
+        <div class="form-group"><label>Telefone</label><input type="tel" id="cliente-telefone" placeholder="(11) 99999-9999" required></div>
+        <div class="form-group"><label>Endereço para entrega</label><input type="text" id="cliente-endereco" placeholder="Rua, número, bairro" required></div>
+        <div class="form-group"><label>Observações (opcional)</label><textarea id="cliente-obs" rows="2" placeholder="Ex: entrega na portaria..."></textarea></div>
+        <div style="margin-bottom:1rem;">
+          <label style="font-weight:600;margin-bottom:6px;display:block;color:var(--text);">Forma de pagamento</label>
+          <div class="payment-methods">
+            <label class="payment-option selected" data-payment="pix"><input type="radio" name="pagamento" value="pix" checked><span>💳 Pix</span></label>
+            <label class="payment-option" data-payment="dinheiro"><input type="radio" name="pagamento" value="dinheiro"><span>💵 Dinheiro</span></label>
+          </div>
+        </div>
+        <button type="button" class="btn-finalize" id="btn-finalize">✅ Confirmar Pedido</button>
+      </form>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+let cart = JSON.parse(localStorage.getItem('sos_embalagens_cart') || '[]');
+let selectedPayment = 'pix';
+let allProducts = [
+  {id:1,categoria:'embalagens',nome:'Embalagem Plástica 30x40 cm',descricao:'Saco plástico resistente para embalagem geral',preco:0.85,unidade:'unidade',imagem:'📦',destaque:true},
+  {id:2,categoria:'embalagens',nome:'Embalagem Plástica 40x50 cm',descricao:'Saco plástico resistente para embalagem geral',preco:1.20,unidade:'unidade',imagem:'📦',destaque:false},
+  {id:3,categoria:'embalagens',nome:'Pote Plástico 500ml com Tampa',descricao:'Ideal para frios, molhos e conservas',preco:2.50,unidade:'unidade',imagem:'🥫',destaque:true},
+  {id:4,categoria:'embalagens',nome:'Pote Plástico 1kg com Tampa',descricao:'Ideal para frios em maior quantidade',preco:3.80,unidade:'unidade',imagem:'🥫',destaque:false},
+  {id:5,categoria:'sacolas',nome:'Sacola Kraft Pequena',descricao:'Sacola de papel kraft para delivery',preco:0.60,unidade:'unidade',imagem:'🛍️',destaque:true},
+  {id:6,categoria:'sacolas',nome:'Sacola Kraft Média',descricao:'Sacola de papel kraft para delivery',preco:0.90,unidade:'unidade',imagem:'🛍️',destaque:false},
+  {id:7,categoria:'sacolas',nome:'Sacola Kraft Grande',descricao:'Sacola de papel kraft para delivery',preco:1.40,unidade:'unidade',imagem:'🛍️',destaque:false},
+  {id:8,categoria:'hamburguer',nome:'Pacote para Hambúrguer',descricao:'Embalagem especial para hambúrguer, mantém quente por mais tempo',preco:0.45,unidade:'unidade',imagem:'🍔',destaque:true},
+  {id:9,categoria:'hamburguer',nome:'Caixa para Hambúrguer',descricao:'Caixa de papelão para hambúrguer',preco:0.70,unidade:'unidade',imagem:'🍔',destaque:false},
+  {id:10,categoria:'refrigerante',nome:'Sacola para Refrigerante 2L',descricao:'Sacola térmica para transporte de refrigerante',preco:1.80,unidade:'unidade',imagem:'🥤',destaque:true},
+  {id:11,categoria:'refrigerante',nome:'Sacola para Refrigerante 600ml',descricao:'Sacola térmica para refrigerante individual',preco:1.20,unidade:'unidade',imagem:'🥤',destaque:false},
+  {id:12,categoria:'frios',nome:'Mussarela fatiada 500g',descricao:'Queijo mussarela fatiado, embalagem a vácuo',preco:18.90,unidade:'pacote',imagem:'🧀',destaque:true},
+  {id:13,categoria:'frios',nome:'Bacon em fatias 500g',descricao:'Bacon defumado em fatias',preco:22.50,unidade:'pacote',imagem:'🥓',destaque:true},
+  {id:14,categoria:'frios',nome:'Presunto fatiado 500g',descricao:'Presunto fatiado, embalagem a vácuo',preco:16.80,unidade:'pacote',imagem:'🍖',destaque:false},
+  {id:15,categoria:'frios',nome:'Salsicha 400g',descricao:'Salsicha tipo vienense',preco:7.90,unidade:'pacote',imagem:'🌭',destaque:false},
+  {id:16,categoria:'frios',nome:'Calabresa 500g',descricao:'Calabresa em fatias para churrasco',preco:14.50,unidade:'pacote',imagem:'🥩',destaque:false},
+  {id:17,categoria:'frios',nome:'Hambúrguer caseiro 500g',descricao:'Hambúrguer pronto para grelhar',preco:19.90,unidade:'pacote',imagem:'🍔',destaque:true},
+  {id:18,categoria:'frios',nome:'Peito de Peru fatiado 500g',descricao:'Peito de peru fatiado',preco:15.50,unidade:'pacote',imagem:'🍗',destaque:false},
+  {id:19,categoria:'frios',nome:'Salame Gênova 300g',descricao:'Salame italiano em fatias',preco:12.90,unidade:'pacote',imagem:'🥩',destaque:false},
+  {id:20,categoria:'embalagens',nome:'Papel Manteiga 30cm x 5m',descricao:'Papel manteiga para lanches e hambúrguer',preco:6.50,unidade:'rolo',imagem:'📄',destaque:false}
+];
+let filteredProducts = allProducts;
+const productGrid = document.getElementById('product-grid');
+const cartModal = document.getElementById('cart-modal');
+const cartItemsContainer = document.getElementById('cart-items');
+const cartBadge = document.getElementById('cart-badge');
+const cartTotal = document.getElementById('cart-total');
+const checkoutModal = document.getElementById('checkout-modal');
+const toast = document.getElementById('toast');
+
+document.addEventListener('DOMContentLoaded', () => {
+  setupEventListeners();
+  renderCategories();
+  renderProducts(filteredProducts);
+  updateCartUI();
+});
+
+function setupEventListeners() {
+  document.querySelectorAll('.cat-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      filterProducts(btn.dataset.category);
+    });
+  });
+  document.getElementById('cart-btn').addEventListener('click', () => cartModal.classList.add('open'));
+  document.getElementById('close-cart').addEventListener('click', () => cartModal.classList.remove('open'));
+  document.getElementById('checkout-close').addEventListener('click', () => checkoutModal.classList.remove('open'));
+  document.getElementById('btn-finalize').addEventListener('click', finalizeOrder);
+  document.querySelectorAll('.payment-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      selectedPayment = opt.dataset.payment;
+    });
+  });
+  document.getElementById('btn-clear').addEventListener('click', clearCart);
+  cartModal.addEventListener('click', e => { if (e.target === cartModal) cartModal.classList.remove('open'); });
+  checkoutModal.addEventListener('click', e => { if (e.target === checkoutModal) checkoutModal.classList.remove('open'); });
+}
+
+function renderCategories() {
+  const container = document.getElementById('categories-list');
+  if (!container) return;
+  const cats = [
+    {id:'todos',nome:'Todos',icone:'🏷️'},
+    {id:'embalagens',nome:'Embalagens',icone:'📦'},
+    {id:'sacolas',nome:'Sacolas',icone:'🛍️'},
+    {id:'hamburguer',nome:'Hambúrguer',icone:'🍔'},
+    {id:'refrigerante',nome:'Refrigerante',icone:'🥤'},
+    {id:'frios',nome:'Frios',icone:'🥩'}
+  ];
+  cats.forEach(cat => {
+    const btn = document.createElement('button');
+    btn.className = 'cat-btn';
+    btn.dataset.category = cat.id;
+    btn.innerHTML = `${cat.icone} ${cat.nome}`;
+    if (cat.id === 'todos') btn.classList.add('active');
+    container.appendChild(btn);
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      filterProducts(cat.id);
+    });
+  });
+}
+
+function filterProducts(category) {
+  filteredProducts = category === 'todos' ? allProducts : allProducts.filter(p => p.categoria === category);
+  renderProducts(filteredProducts);
+}
+window.addToCart = function(productId) {
+  const produto = allProducts.find(p => p.id === productId);
+  if (!produto) return;
+  const existing = cart.find(item => item.id === productId);
+  if (existing) existing.qty += 1;
+  else cart.push({ ...produto, qty: 1 });
+  saveCart();
+  updateCartUI();
+  showToast(`${produto.nome} adicionado ao carrinho!`, 'success');
+  cartModal.classList.add('open');
+};
+
+window.removeFromCart = function(productId) {
+  cart = cart.filter(item => item.id !== productId);
+  saveCart();
+  updateCartUI();
+};
+
+window.changeQty = function(productId, delta) {
+  const item = cart.find(i => i.id === productId);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) removeFromCart(productId);
+  else {
+    saveCart();
+    updateCartUI();
+  }
+};
+
+function clearCart() {
+  if (cart.length === 0) return;
+  if (!confirm('Deseja realmente limpar o carrinho?')) return;
+  cart = [];
+  saveCart();
+  updateCartUI();
+  showToast('Carrinho limpo!', 'info');
+}
+
+function saveCart() {
+  localStorage.setItem('sos_embalagens_cart', JSON.stringify(cart));
+}
+
+function updateCartUI() {
+  const totalItems = cart.reduce((s, i) => s + i.qty, 0);
+  const totalPrice = cart.reduce((s, i) => s + i.preco * i.qty, 0);
+  cartBadge.textContent = totalItems;
+  cartBadge.style.display = totalItems > 0 ? 'block' : 'none';
+  cartTotal.textContent = `R$ ${totalPrice.toFixed(2)}`;
+  renderCartItems();
+}
+
+function renderCartItems() {
+  cartItemsContainer.innerHTML = '';
+  if (cart.length === 0) {
+    cartItemsContainer.innerHTML = '<p style="text-align:center;color:var(--text-light);padding:2rem;">Seu carrinho está vazio 🛒</p>';
+    return;
+  }
+  cart.forEach(item => {
+    const el = document.createElement('div');
+    el.className = 'cart-item';
+    el.innerHTML = `
+      <div class="cart-item-image">${item.imagem}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.nome}</div>
+        <div class="cart-item-price">R$ ${item.preco.toFixed(2)} ${item.unidade}</div>
+      </div>
+      <div class="cart-item-controls">
+        <button class="qty-btn" onclick="changeQty(${item.id},-1)">-</button>
+        <span class="qty-value">${item.qty}</span>
+        <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+      </div>
+      <button class="remove-item" onclick="removeFromCart(${item.id})">Remover</button>
+    `;
+    cartItemsContainer.appendChild(el);
+  });
+}
+
+async function finalizeOrder() {
+  const nome = document.getElementById('cliente-nome').value.trim();
+  const telefone = document.getElementById('cliente-telefone').value.trim();
+  const endereco = document.getElementById('cliente-endereco').value.trim();
+  const observacao = document.getElementById('cliente-obs').value.trim();
+  if (!nome || !telefone || !endereco) {
+    showToast('Preencha nome, telefone e endereço', 'error');
+    return;
+  }
+  if (cart.length === 0) {
+    showToast('Carrinho vazio!', 'error');
+    return;
+  }
+  const total = cart.reduce((s, i) => s + i.preco * i.qty, 0);
+  const pedido = {
+    id: Date.now(),
+    data: new Date().toISOString(),
+    cliente: {nome, telefone, endereco, observacao},
+    itens: cart,
+    total,
+    pagamento: selectedPayment,
+    status: 'novo'
+  };
+  const pedidosSalvos = JSON.parse(localStorage.getItem('sos_embalagens_orders') || '[]');
+  pedidosSalvos.push(pedido);
+  localStorage.setItem('sos_embalagens_orders', JSON.stringify(pedidosSalvos));
+  const whatsappMsg = `Olá SOS EMBALAGENS! Gostaria de finalizar meu pedido #${pedido.id}. Total: R$ ${total.toFixed(2)}. Pagamento: ${selectedPayment}.`;
+  const whatsappLink = `https://wa.me/5511999999999?text=${encodeURIComponent(whatsappMsg)}`;
+  checkoutModal.classList.remove('open');
+  cart = [];
+  saveCart();
+  updateCartUI();
+  showToast('Pedido salvo com sucesso!', 'success');
+  setTimeout(() => {
+    alert(`Pedido #${pedido.id} finalizado!\n\nTotal: R$ ${total.toFixed(2)}\nPagamento: ${selectedPayment}\n\nPedido salvo localmente.`);
+    window.location.href = whatsappLink;
+  }, 500);
+  document.getElementById('checkout-form').reset();
+}
+
+function showToast(message, type = 'info') {
+  const el = document.getElementById('toast');
+  el.textContent = message;
+  el.className = 'toast show';
+  if (type === 'success') el.classList.add('success');
+  if (type === 'error') el.classList.add('error');
+  setTimeout(() => {
+    el.classList.remove('show', 'success', 'error');
+  }, 3000);
+}
+</script>
+</body>
+</html>
